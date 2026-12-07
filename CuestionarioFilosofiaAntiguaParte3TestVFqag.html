@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario Filosofía Antigua - Parte III (Test y V/F · 50 preguntas)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8;
+            color: #1e293b;
+        }
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            color: #0f172a;
+            font-size: 1.65rem;
+            margin: 0 0 8px 0;
+        }
+        .subtitle {
+            color: #475569;
+            margin: 0;
+            font-size: 0.98rem;
+        }
+        .status-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #ffffff;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .status-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #1565c0;
+            transition: width 0.3s ease;
+        }
+        .question-card {
+            margin-bottom: 24px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #f8fafc;
+        }
+        .question-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin: 0 0 14px 0;
+            color: #0f172a;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-btn {
+            text-align: left;
+            padding: 12px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+            line-height: 1.45;
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #eff6ff;
+            border-color: #1565c0;
+        }
+        .option-btn:disabled {
+            cursor: default;
+        }
+        .option-btn.correct-choice {
+            background-color: #2e7d32 !important;
+            border-color: #1b5e20 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+        .option-btn.wrong-choice {
+            background-color: #e65100 !important;
+            border-color: #bf360c !important;
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+        .feedback-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+            line-height: 1.5;
+        }
+        .feedback-box.ok {
+            display: block;
+            background-color: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            color: #1b5e20;
+        }
+        .feedback-box.error {
+            display: block;
+            background-color: #fff3e0;
+            border-left: 5px solid #e65100;
+            color: #3e2723;
+        }
+        .blue-answer {
+            color: #1565c0;
+            font-weight: 700;
+        }
+        .actions-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+        .action-btn {
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .action-btn:hover {
+            opacity: 0.92;
+        }
+        .action-btn:active {
+            transform: scale(0.99);
+        }
+        .btn-primary {
+            background-color: #1565c0;
+            color: #ffffff;
+        }
+        .btn-secondary {
+            background-color: #2e7d32;
+            color: #ffffff;
+        }
+        .btn-reset {
+            background-color: #475569;
+            color: #ffffff;
+        }
+        .final-result {
+            display: none;
+            margin-top: 28px;
+            padding: 24px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #cbd5e1;
+        }
+        .final-grade {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+        .final-stats {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .final-message {
+            font-size: 1.08rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <header>
+        <h1>Filosofía Antigua &middot; Parte III (Tipo Test y Verdadero/Falso)</h1>
+        <p class="subtitle">Cuestionario autoevaluable de 50 preguntas (35 Tipo Test + 15 Verdadero/Falso) &middot; Distribución estadística equilibrada</p>
+    </header>
+
+    <div class="status-bar">
+        <div class="status-info">
+            <span id="progress-text">Respondidas: 0 / 50</span>
+            <span id="score-text">Aciertos: 0 | Fallos: 0</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <div id="quiz-root"></div>
+
+    <div class="actions-panel">
+        <button type="button" class="action-btn btn-primary" onclick="calculateFinalGrade()">Calcular Calificación Final</button>
+        <button type="button" class="action-btn btn-secondary" onclick="downloadResults()">Descargar Resultados (.txt)</button>
+        <button type="button" class="action-btn btn-reset" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+    </div>
+
+    <div id="final-result" class="final-result"></div>
+</div>
+
+<script>
+    const questions = [
+        {
+                "q": "1. ¿En qué lugar de su obra Física expone Aristóteles las distintas respuestas de los filósofos anteriores sobre el movimiento?",
+                "options": [
+                        "A) En el epílogo final de su tratado sobre la metafísica.",
+                        "B) En un apéndice dedicado exclusivamente a los sofistas.",
+                        "C) Al comienzo de su libro de Física.",
+                        "D) En el capítulo central sobre la ética y la política."
+                ],
+                "correct": 2,
+                "explanation": "Aristóteles comienza su libro de Física presentando las distintas respuestas que los filósofos anteriores habían dado al problema del movimiento."
+        },
+        {
+                "q": "2. Verdadero o Falso: Según Parménides, cualquier cambio o movimiento es imposible porque supondría transitar desde el no-ser al ser.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 0,
+                "explanation": "Es verdadero: Parménides negó la posibilidad de todo cambio o movimiento precisamente porque equivaldría a pasar del no-ser al ser, algo imposible."
+        },
+        {
+                "q": "3. ¿Cómo califica Aristóteles al «ser en potencia» cuando lo compara con el «ser en acto»?",
+                "options": [
+                        "A) Como un no-ser absoluto idéntico a la nada de Parménides.",
+                        "B) Como una ficción mental sin existencia real en la naturaleza.",
+                        "C) Como una forma eterna separada del mundo sensible.",
+                        "D) Como un no-ser relativo, puesto que el ser en potencia es un ser real."
+                ],
+                "correct": 3,
+                "explanation": "El ser en potencia no es en acto y puede considerarse un no-ser respecto al acto, pero es un no-ser relativo porque el ser en potencia es un ser real."
+        },
+        {
+                "q": "4. Verdadero o Falso: Aristóteles rechazó la postura de Parménides por completo, afirmando que sí es posible pasar del no-ser absoluto al ser.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 1,
+                "explanation": "Es falso: Aristóteles se muestra de acuerdo con Parménides en que no es posible pasar del no-ser absoluto al ser; el cambio ocurre desde el no-ser relativo (potencia) al ser (acto)."
+        },
+        {
+                "q": "5. ¿Qué afirmaba Heráclito respecto a la permanencia de la realidad?",
+                "options": [
+                        "A) Que «todo corre», nada permanece y toda realidad está sometida a cambio incesante.",
+                        "B) Que nada cambia jamás porque el ser es único e inmóvil.",
+                        "C) Que solo las ideas permanecen mientras los cuerpos se detienen.",
+                        "D) Que el movimiento es una combinación de átomos en el vacío."
+                ],
+                "correct": 0,
+                "explanation": "Para Heráclito «todo corre», nada permanece y toda realidad se encuentra sometida a un cambio incesante."
+        },
+        {
+                "q": "6. ¿Qué rasgo definía a las realidades inmutables admitidas por los filósofos pluralistas?",
+                "options": [
+                        "A) Nacían del no-ser absoluto y perecían al combinarse.",
+                        "B) Ni nacían, ni perecían, ni podían sufrir variación alguna.",
+                        "C) Cambiaban de esencia cada vez que se desplazaban de lugar.",
+                        "D) Solo existían en el mundo de la doxa o de los sentidos."
+                ],
+                "correct": 1,
+                "explanation": "Los pluralistas aceptaron una serie de realidades inmutables que ni nacían, ni perecían, ni podían sufrir variación alguna, explicando el cambio por su combinación."
+        },
+        {
+                "q": "7. Verdadero o Falso: Para Platón, el mundo de las ideas carece de movimiento, mientras que el mundo de las cosas (doxa o sentidos) sí posee movimiento.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 0,
+                "explanation": "Es verdadero: Platón negó el movimiento del mundo de las ideas (auténtica realidad), pero admitió que existía movimiento en el mundo de las cosas, es decir, de la doxa o de los sentidos."
+        },
+        {
+                "q": "8. ¿Cuál fue el motivo común por el que Aristóteles rechazó las explicaciones del cambio de sus predecesores?",
+                "options": [
+                        "A) Porque todos identificaban el movimiento con la generación sustancial.",
+                        "B) Porque ninguno admitía la existencia de sustancias individuales.",
+                        "C) Porque reducían el cambio a una cuestión meramente ética.",
+                        "D) Porque separaban el mundo de las cosas que cambiaban e intentaban explicar el cambio como si no tuviera nada que ver con ellas."
+                ],
+                "correct": 3,
+                "explanation": "Aristóteles rechazó aquellas posturas porque separaban el mundo de las cosas que cambiaban e intentaban explicar el cambio como algo ajeno a dichas cosas."
+        },
+        {
+                "q": "9. Según la definición general de Aristóteles, ¿en qué tres aspectos puede sufrir modificaciones un ser al cambiar?",
+                "options": [
+                        "A) En su alma, en su razón y en su destino cósmico.",
+                        "B) En su materia primera, en su vacío y en su tiempo.",
+                        "C) En su propia forma de ser, en los aspectos con que se nos presenta o en sus relaciones locales.",
+                        "D) En su placer corporal, en su ataraxia y en su autarquía."
+                ],
+                "correct": 2,
+                "explanation": "Aristóteles define el cambio o movimiento como cualquier modificación que sufren los seres en su propia forma de ser, en los aspectos con que se nos presentan o en sus relaciones locales."
+        },
+        {
+                "q": "10. Verdadero o Falso: En la explicación aristotélica del cambio, la «forma» es el principio que permanece inalterado desde el inicio hasta el final del proceso.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 1,
+                "explanation": "Es falso: el principio que permanece en el cambio es la materia o sustrato, mientras que la forma es lo que se adquiere tras perder la anterior."
+        },
+        {
+                "q": "11. ¿Qué diferencia establece Aristóteles entre lo que permanece en un cambio accidental y lo que permanece en un cambio sustancial?",
+                "options": [
+                        "A) En el accidental permanece la sustancia o sujeto individual; en el sustancial permanece la materia primera (o prima).",
+                        "B) En el accidental permanece la materia primera; en el sustancial permanece la cualidad.",
+                        "C) En ambos tipos de cambio permanece exactamente la misma forma sustancial.",
+                        "D) En el cambio sustancial no permanece absolutamente ningún sustrato."
+                ],
+                "correct": 0,
+                "explanation": "En el cambio accidental permanece la sustancia o sujeto individual, mientras que en el cambio sustancial permanece la materia primera (sustrato indeterminado)."
+        },
+        {
+                "q": "12. ¿Cómo describe el documento la «materia primera» (o prima) de Aristóteles?",
+                "options": [
+                        "A) Como el conjunto de los cuatro elementos visibles en la naturaleza.",
+                        "B) Como la sustancia individual ya dotada de color, olor y sabor.",
+                        "C) Como el fuego activo que contiene las ideas de todo lo que ha de pasar.",
+                        "D) Como un sustrato indeterminado susceptible de recibir cualquier forma sustancial."
+                ],
+                "correct": 3,
+                "explanation": "Aristóteles denomina materia primera (o prima) al sustrato indeterminado susceptible de recibir cualquier forma sustancial."
+        },
+        {
+                "q": "13. ¿Qué nombres reciben en la teoría aristotélica la aparición y la desaparición de nuevas sustancias?",
+                "options": [
+                        "A) Alteración y desplazamiento.",
+                        "B) Generación y corrupción.",
+                        "C) Aumento y disminución.",
+                        "D) Privación y potencia."
+                ],
+                "correct": 1,
+                "explanation": "La aparición y desaparición de nuevas sustancias corresponden a los cambios sustanciales y se denominan generación y corrupción."
+        },
+        {
+                "q": "14. ¿Qué rasgos menciona el texto como ejemplos de «alteración» en los cambios accidentales?",
+                "options": [
+                        "A) El nacimiento y la muerte de un organismo.",
+                        "B) El traslado de un objeto de una ciudad a otra.",
+                        "C) El cambio en las cualidades como color, olor, sabor, forma y otros parecidos.",
+                        "D) El crecimiento o la reducción del tamaño cuantitativo."
+                ],
+                "correct": 2,
+                "explanation": "La alteración es el cambio accidental en las cualidades, tales como color, olor, sabor, forma y otros aspectos parecidos."
+        },
+        {
+                "q": "15. Verdadero o Falso: El aumento o la disminución es un cambio accidental que afecta a la cantidad, mientras que el desplazamiento afecta al lugar.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 0,
+                "explanation": "Es verdadero: dentro de los cambios accidentales, el aumento o disminución es el cambio según la cantidad y el desplazamiento es el cambio de lugar."
+        },
+        {
+                "q": "16. ¿Por qué afirma el texto que nuestro concepto actual de movimiento es más restringido que el de Aristóteles?",
+                "options": [
+                        "A) Porque nuestro concepto equivale solo al desplazamiento (cambio de lugar), mientras que Aristóteles lo aplica a toda clase de cambios accidentales.",
+                        "B) Porque Aristóteles incluía también la inmovilidad del mundo de las ideas.",
+                        "C) Porque nosotros aplicamos el término movimiento a cualquier cambio de cualidad.",
+                        "D) Porque nosotros solo llamamos movimiento a la generación de sustancias."
+                ],
+                "correct": 0,
+                "explanation": "Nuestro concepto de movimiento equivale al desplazamiento (cambio de lugar), que es más restringido que el aristotélico, aplicado a toda clase de cambios accidentales."
+        },
+        {
+                "q": "17. ¿Cuál es la diferencia entre los dos modelos de análisis que emplea Aristóteles para explicar el cambio?",
+                "options": [
+                        "A) El primero estudia los astros y el segundo estudia exclusivamente los seres vivos.",
+                        "B) El primero se basa en la composición de los seres (oposición materia-forma) y el segundo en los conceptos dinámicos de acto y potencia.",
+                        "C) El primero niega la materia y el segundo niega la forma.",
+                        "D) El primero pertenece a la época helenística y el segundo a los pluralistas."
+                ],
+                "correct": 1,
+                "explanation": "Aristóteles usa dos modelos: el primero se basa en la composición de los seres (materia-forma) y el segundo hace hincapié en el proceso dinámico entre acto y potencia."
+        },
+        {
+                "q": "18. Verdadero o Falso: En el modelo aristotélico de acto y potencia, la capacidad de la cera de ser derretida es un ejemplo de potencia activa.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 1,
+                "explanation": "Es falso: la capacidad de la cera de ser derretida es un ejemplo de potencia pasiva; la potencia activa se ejemplifica con la capacidad del fuego de quemar."
+        },
+        {
+                "q": "19. ¿Qué duración cronológica exacta abarca el período helenístico según los apuntes?",
+                "options": [
+                        "A) Desde el 323 a.C. (muerte de Alejandro Magno) hasta el 30 a.C. (conquista romana de Egipto).",
+                        "B) Desde la muerte de Sócrates hasta la fundación del Liceo.",
+                        "C) Desde el 476 a.C. hasta el 30 a.C.",
+                        "D) Desde el nacimiento de Alejandro Magno hasta la caída de Atenas."
+                ],
+                "correct": 0,
+                "explanation": "El período helenístico se extiende desde la muerte de Alejandro Magno (323 a.C.) hasta la conquista romana de Egipto (30 a.C.)."
+        },
+        {
+                "q": "20. ¿Qué transformación en la identidad cívica experimentaron los ciudadanos griegos en la época helenística?",
+                "options": [
+                        "A) Pasaron de sentirse cosmopolitas a encerrarse exclusivamente en su aldea.",
+                        "B) Abandonaron toda preocupación moral para dedicarse a la guerra.",
+                        "C) Se convirtieron en súbditos sin interés alguno por la felicidad individual.",
+                        "D) Empezaron a considerarse cosmopolitas, y no solo politas."
+                ],
+                "correct": 3,
+                "explanation": "Los cambios históricos del período helenístico hicieron que los ciudadanos empezaran a considerarse cosmopolitas, no solo politas."
+        },
+        {
+                "q": "21. Verdadero o Falso: Los filósofos helenísticos se desentendieron de la política y de sus deberes ciudadanos para buscar soluciones individuales hacia la felicidad.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 0,
+                "explanation": "Es verdadero: se desentienden de la política y de sus deberes ciudadanos y buscan soluciones individuales para conseguir la felicidad al margen de la colectividad."
+        },
+        {
+                "q": "22. Además del epicureísmo, el estoicismo y los cínicos, ¿qué otras escuelas seguían funcionando durante el período helenístico?",
+                "options": [
+                        "A) La escuela de Elea y la escuela de Mileto.",
+                        "B) La Academia de Platón y el Liceo de Aristóteles.",
+                        "C) El Jardín de Pitágoras y la escuela sofística.",
+                        "D) Únicamente las escuelas jurídicas de Roma."
+                ],
+                "correct": 1,
+                "explanation": "Durante esta época seguían funcionando la Academia de Platón y el Liceo de Aristóteles."
+        },
+        {
+                "q": "23. ¿Qué sospechaban los pensadores de las escuelas helenísticas acerca de los discursos de los poderosos?",
+                "options": [
+                        "A) Que contenían la clave científica para dominar la naturaleza.",
+                        "B) Que garantizaban la paz y la ataraxia de todos los ciudadanos.",
+                        "C) Que en ellos no había nada útil para el ser humano, por lo que la felicidad debía buscarse en otra parte.",
+                        "D) Que eran indispensables para alcanzar la autarquía del espíritu."
+                ],
+                "correct": 2,
+                "explanation": "Sospechaban que en los discursos de los poderosos no había nada útil para el ser humano y creían que la felicidad había que buscarla en otra parte."
+        },
+        {
+                "q": "24. Verdadero o Falso: Las escuelas helenísticas desaparecieron por completo antes de llegar al mundo romano.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 1,
+                "explanation": "Es falso: tuvieron una importancia fundamental y algunas sobrevivieron varios siglos ya en el mundo romano."
+        },
+        {
+                "q": "25. ¿De qué dos males principales liberaban las escuelas helenísticas a los seres humanos según el texto?",
+                "options": [
+                        "A) Del miedo y de la ignorancia.",
+                        "B) De la pobreza y de la enfermedad física.",
+                        "C) Del trabajo manual y de las leyes naturales.",
+                        "D) De la razón y del empirismo."
+                ],
+                "correct": 0,
+                "explanation": "Estos filósofos se ponían en contra de los discursos del poder y liberaban a los seres humanos del miedo y de la ignorancia."
+        },
+        {
+                "q": "26. En el epicureísmo, ¿cómo se consigue el equilibrio emocional propio de la ataraxia?",
+                "options": [
+                        "A) Satisfaciendo sin límite todos los apetitos naturales y artificiales.",
+                        "B) Aceptando con resignación el destino escrito en el fuego cósmico.",
+                        "C) Desprendiéndose de toda actividad intelectual para vivir como los animales.",
+                        "D) Mediante la disminución de la intensidad de las pasiones y deseos y la fortaleza del alma."
+                ],
+                "correct": 3,
+                "explanation": "La ataraxia es la disposición del ánimo por la que se alcanza el equilibrio emocional mediante la disminución de la intensidad de pasiones y deseos y la fortaleza del alma."
+        },
+        {
+                "q": "27. Verdadero o Falso: Para Epicuro, la felicidad se limita exclusivamente al bienestar del cuerpo.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 1,
+                "explanation": "Es falso: el texto indica expresamente que la felicidad no se limitaba solo al cuerpo, sino que debía ser también intelectual, ya que el hombre es un todo."
+        },
+        {
+                "q": "28. ¿Con qué identifica Epicuro la presencia de la felicidad, el bien supremo y el mal supremo?",
+                "options": [
+                        "A) Felicidad = riqueza; bien supremo = fama; mal supremo = pobreza.",
+                        "B) Felicidad = virtud cívica; bien supremo = deber; mal supremo = ocio.",
+                        "C) Felicidad = ausencia de dolor; bien supremo = placer puro; mal supremo = dolor.",
+                        "D) Felicidad = autarquía salvaje; bien supremo = naturaleza; mal supremo = razón."
+                ],
+                "correct": 2,
+                "explanation": "Para Epicuro la presencia de la felicidad significaba la ausencia de dolor, el placer puro es el bien supremo y el dolor es el mal supremo."
+        },
+        {
+                "q": "29. Según Epicuro, ¿de qué son consecuencia respectivamente los placeres y los sufrimientos?",
+                "options": [
+                        "A) Los placeres nacen de la fama y los sufrimientos de la vida en el campo.",
+                        "B) Los placeres son consecuencia de la realización de los apetitos, y los sufrimientos son consecuencia de los impedimentos de los apetitos.",
+                        "C) Ambos son consecuencia directa de la intervención del pneuma en el cuerpo.",
+                        "D) Los placeres provienen del azar y los sufrimientos de la actividad intelectual."
+                ],
+                "correct": 1,
+                "explanation": "Los placeres son consecuencia de la realización de los apetitos, y los sufrimientos son consecuencia de los impedimentos de los apetitos."
+        },
+        {
+                "q": "30. ¿En qué categoría de apetitos clasifica Epicuro la «gratificación sexual»?",
+                "options": [
+                        "A) Entre los apetitos naturales pero no necesarios.",
+                        "B) Entre los apetitos naturales y necesarios, fáciles de satisfacer.",
+                        "C) Entre los apetitos no naturales ni necesarios.",
+                        "D) Entre los placeres eternos e inmutables del alma."
+                ],
+                "correct": 0,
+                "explanation": "Epicuro clasifica los apetitos en: 1. Naturales (alimentarse); 2. Naturales pero no necesarios (como la gratificación sexual); 3. No naturales ni necesarios (como la fama)."
+        },
+        {
+                "q": "31. ¿En qué categoría incluye Epicuro el deseo de «fama»?",
+                "options": [
+                        "A) Apetitos naturales y necesarios.",
+                        "B) Apetitos naturales pero no necesarios.",
+                        "C) Placeres superiores del alma.",
+                        "D) Apetitos no naturales ni necesarios."
+                ],
+                "correct": 3,
+                "explanation": "La fama es el ejemplo que pone el texto para la tercera clase de apetitos: los no naturales ni necesarios."
+        },
+        {
+                "q": "32. Verdadero o Falso: Epicuro renuncia a los placeres del cuerpo porque son efímeros y temporales, considerando superiores y más duraderos los placeres del alma.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 0,
+                "explanation": "Es verdadero: basado en la división entre cuerpo y alma, Epicuro renuncia a los placeres del cuerpo (efímeros y temporales) y considera superiores los del alma (más duraderos)."
+        },
+        {
+                "q": "33. ¿Qué doble función cumple la razón dentro del sistema epicúreo?",
+                "options": [
+                        "A) Diseñar leyes para la polis y acumular riquezas materiales.",
+                        "B) Negar la experiencia empírica y demostrar la inmortalidad corporal.",
+                        "C) Permitirnos alcanzar la ataraxia y darnos libertad ante las pasiones y apetitos.",
+                        "D) Someter el alma a los apetitos no naturales ni necesarios."
+                ],
+                "correct": 2,
+                "explanation": "La razón representa un papel decisivo en Epicuro, ya que nos permite alcanzar la ataraxia y nos da libertad ante las pasiones y apetitos."
+        },
+        {
+                "q": "34. ¿Qué orientación general y qué fundamento epistemológico caracterizan la filosofía de Epicuro?",
+                "options": [
+                        "A) Finalidad teórica basada en el racionalismo innato.",
+                        "B) Finalidad práctica (buscaba una vida feliz y placentera) basada en el empirismo.",
+                        "C) Finalidad política basada en el idealismo de las ideas.",
+                        "D) Finalidad religiosa basada en la adivinación del destino."
+                ],
+                "correct": 1,
+                "explanation": "La finalidad de la filosofía de Epicuro no era teórica, sino práctica (buscaba una vida feliz y placentera) y se basaba en el empirismo."
+        },
+        {
+                "q": "35. Verdadero o Falso: Según Epicuro, debemos temer a la muerte porque coexiste con nosotros durante toda nuestra vida.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 1,
+                "explanation": "Es falso: Epicuro sostiene que la muerte no debe temerse porque mientras vivimos no está presente y cuando está presente nosotros no estamos ya."
+        },
+        {
+                "q": "36. En la física estoica, ¿qué principio es pasivo y qué principio es activo en la composición de todos los cuerpos?",
+                "options": [
+                        "A) Principio pasivo: la materia; principio activo: el fuego (pneuma).",
+                        "B) Principio pasivo: el vacío; principio activo: el tiempo.",
+                        "C) Principio pasivo: el alma; principio activo: los significados.",
+                        "D) Principio pasivo: el fuego; principio activo: la materia primera."
+                ],
+                "correct": 0,
+                "explanation": "Los estoicos defendían que todos los cuerpos se componen de dos principios: uno pasivo, la materia, y otro activo, fuego (pneuma)."
+        },
+        {
+                "q": "37. ¿Cuál de las siguientes opciones enumera exactamente las cuatro únicas realidades incorpóreas para los estoicos?",
+                "options": [
+                        "A) Materia, fuego, alma y razón.",
+                        "B) Virtud, destino, naturaleza y tranquilidad.",
+                        "C) Cuerpo, pneuma, ataraxia y autarquía.",
+                        "D) El vacío, el espacio, el tiempo y los significados."
+                ],
+                "correct": 3,
+                "explanation": "Según el estoicismo, lo único incorpóreo es el vacío, el espacio, el tiempo y los significados."
+        },
+        {
+                "q": "38. ¿Qué función desempeña el pneuma en cada uno de los tres niveles de seres vivos según el estoicismo?",
+                "options": [
+                        "A) Vegetales: razón; animales: crecimiento; hombre: alma.",
+                        "B) Vegetales: materia; animales: vacío; hombre: fuego pasivo.",
+                        "C) Vegetales: genera el crecimiento; animales: actúa como alma; hombre: actúa como razón.",
+                        "D) Vegetales: sensibilidad; animales: pensamiento lógico; hombre: inmovilidad."
+                ],
+                "correct": 2,
+                "explanation": "El pneuma en los vegetales genera el crecimiento; en los animales actúa como alma; y en el hombre actúa como razón."
+        },
+        {
+                "q": "39. Verdadero o Falso: Para los estoicos, el fuego contiene dentro las ideas de todo lo que ha de pasar y el continuo cambio se desarrolla en ciclos idénticos que se repiten eternamente.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 0,
+                "explanation": "Es verdadero: el texto recoge literalmente que este fuego contiene dentro las ideas de todo lo que ha de pasar y que el continuo cambio se desarrolla en ciclos idénticos que se repiten eternamente."
+        },
+        {
+                "q": "40. ¿Cómo conciben los estoicos el universo y qué actitud debe adoptar el sabio frente al destino?",
+                "options": [
+                        "A) El universo es caótico e injusto, y el sabio debe rebelarse contra su destino.",
+                        "B) El universo está regido por la razón, todo es racional y justo, y el sabio debe aceptar su destino.",
+                        "C) El destino no existe y cada individuo inventa sus propias leyes naturales.",
+                        "D) El sabio debe huir de la razón para evitar el sufrimiento del destino."
+                ],
+                "correct": 1,
+                "explanation": "En un universo regido por la razón, sucede lo que debe suceder según el destino; todo es racional y justo, y el sabio debe aceptar su destino."
+        },
+        {
+                "q": "41. En la ética estoica, ¿qué se alcanza al dominar las pasiones y qué se alcanza al aceptar el destino y superar las pasiones?",
+                "options": [
+                        "A) Quien logra dominar las pasiones alcanza la tranquilidad; quien acepta el destino y supera las pasiones alcanza la virtud.",
+                        "B) Al dominar las pasiones se alcanza la autarquía salvaje, y al aceptar el destino el poder.",
+                        "C) Al dominar las pasiones se alcanza el placer corporal, y al aceptar el destino la inmortalidad.",
+                        "D) Al dominar las pasiones se alcanza la riqueza, y al aceptar el destino la fama."
+                ],
+                "correct": 0,
+                "explanation": "Para los estoicos, cuyo ideal es «vivir de acuerdo con la Naturaleza», quien domina las pasiones alcanza la tranquilidad y quien acepta el destino y supera las pasiones alcanza la virtud."
+        },
+        {
+                "q": "42. Verdadero o Falso: La escuela cínica fue fundada en Grecia por Antístenes durante la primera mitad del siglo V a.C.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 1,
+                "explanation": "Es falso: la escuela cínica fue fundada en Grecia por Antístenes durante la segunda mitad del siglo IV a.C."
+        },
+        {
+                "q": "43. ¿Cuál era la máxima fundamental de los cínicos sobre la relación entre necesidades, libertad y felicidad?",
+                "options": [
+                        "A) Que el hombre con más riquezas y honores era el único verdaderamente libre.",
+                        "B) Que el hombre con menos necesidades era el más libre y el más feliz.",
+                        "C) Que las necesidades solo se satisfacen participando en la política de la polis.",
+                        "D) Que la felicidad exige multiplicar los deseos naturales y no necesarios."
+                ],
+                "correct": 1,
+                "explanation": "Los cínicos consideraban que el hombre con menos necesidades era el más libre y el más feliz."
+        },
+        {
+                "q": "44. ¿Cómo se llamaba el gimnasio donde solía enseñar Antístenes y por qué apodaron «kínicos» a sus seguidores?",
+                "options": [
+                        "A) Gimnasio Liceo; les apodaron así por su rechazo a la lógica.",
+                        "B) Gimnasio Academia; les apodaron así por su culto a las ideas.",
+                        "C) Gimnasio Cinosarges; después les apodaron kínicos porque sus comportamientos se asemejaban al de los perros.",
+                        "D) Gimnasio Pórtico; les apodaron así por su defensa del destino cósmico."
+                ],
+                "correct": 2,
+                "explanation": "Antístenes puso ese nombre por el gimnasio llamado Cinosarges donde enseñaba, y después les apodaron kínicos porque sus comportamientos se asemejaban al de los perros."
+        },
+        {
+                "q": "45. ¿Mediante qué tres vías pretende alcanzar la felicidad la filosofía cínica?",
+                "options": [
+                        "A) El poder político, la riqueza material y el prestigio social.",
+                        "B) El placer corporal, la amistad en el Jardín y el empirismo.",
+                        "C) El estudio de la física, la aceptación del destino y el dominio del pneuma.",
+                        "D) La sabiduría, la liberación del espíritu y el logro de la virtud."
+                ],
+                "correct": 3,
+                "explanation": "La filosofía cínica pretende alcanzar la felicidad mediante la sabiduría, la liberación del espíritu y el logro de la virtud."
+        },
+        {
+                "q": "46. Verdadero o Falso: Los cínicos se desprenden de sus bienes para no sentir cariño hacia ellos y son ajenos a los placeres para no ser sus esclavos.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 0,
+                "explanation": "Es verdadero: literalmente se desprenden de sus bienes para no sentir cariño hacia ellos y son ajenos a los placeres para no convertirse en sus esclavos."
+        },
+        {
+                "q": "47. ¿Qué opinión tenían los cínicos sobre la civilización y qué consideraban como virtud?",
+                "options": [
+                        "A) Veían a la civilización como algo artificial y antinatural, y consideraban como virtud el vivir con autarquía y autosuficiencia.",
+                        "B) Veían la civilización como el orden natural perfecto y consideraban virtud obedecer sus leyes.",
+                        "C) Creían que la civilización liberaba al individuo del miedo y la ignorancia.",
+                        "D) Consideraban que la autarquía era imposible fuera de las instituciones ciudadanas."
+                ],
+                "correct": 0,
+                "explanation": "Los cínicos veían la civilización como algo artificial y antinatural, y consideraban como virtud vivir con autarquía y autosuficiencia."
+        },
+        {
+                "q": "48. ¿Qué forma de vida preferían los cínicos frente a una vida sometida a las reglas del rebaño?",
+                "options": [
+                        "A) Una vida dedicada a la magistratura y al gobierno de la ciudad.",
+                        "B) Una vida retirada en bibliotecas estudiando tratados teóricos.",
+                        "C) Valoraban más una vida salvaje que otra sometida a las reglas del rebaño.",
+                        "D) Una vida dedicada al comercio y a la acumulación de fortuna."
+                ],
+                "correct": 2,
+                "explanation": "Los cínicos valoraban más una vida salvaje que otra sometida a las reglas del rebaño."
+        },
+        {
+                "q": "49. ¿Cómo lograban únicamente la felicidad los cínicos y qué actitud mostraban hacia los miembros del rebaño que la buscaban en las riquezas?",
+                "options": [
+                        "A) La lograban mediante la fama y admiraban a los ciudadanos acaudalados.",
+                        "B) La lograban mediante el placer físico y compadecían a los pobres.",
+                        "C) La lograban mediante la política y colaboraban con los gobernantes.",
+                        "D) Sostenían que la felicidad solo puede lograrse por la independencia y miraban con desprecio a los miembros del rebaño que la buscaban en las riquezas."
+                ],
+                "correct": 3,
+                "explanation": "Sostenían que la felicidad solo puede lograrse por la independencia y miraban con desprecio a los miembros del rebaño que la buscaban en las riquezas."
+        },
+        {
+                "q": "50. Verdadero o Falso: Según la teoría aristotélica, el movimiento es el paso del acto (realidad) a la potencia (posibilidad) mediante la pérdida definitiva de toda forma.",
+                "options": [
+                        "A) Verdadero.",
+                        "B) Falso."
+                ],
+                "correct": 1,
+                "explanation": "Es falso: el movimiento en Aristóteles es el paso de la potencia (posibilidad) al acto (realidad), es decir, la adquisición por parte de un sustrato material (potencia) de una forma (acto)."
+        }
+];
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    const userResponses = new Array(questions.length).fill(null);
+
+    function renderQuiz() {
+        const root = document.getElementById("quiz-root");
+        root.innerHTML = "";
+
+        questions.forEach((item, qIdx) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.id = `card-${qIdx}`;
+
+            const title = document.createElement("p");
+            title.className = "question-title";
+            title.textContent = item.q;
+            card.appendChild(title);
+
+            const optionsList = document.createElement("div");
+            optionsList.className = "options-list";
+
+            item.options.forEach((optText, oIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-btn";
+                btn.textContent = optText;
+                btn.onclick = () => handleAnswer(qIdx, oIdx);
+                optionsList.appendChild(btn);
+            });
+
+            const feedback = document.createElement("div");
+            feedback.className = "feedback-box";
+            feedback.id = `feedback-${qIdx}`;
+
+            card.appendChild(optionsList);
+            card.appendChild(feedback);
+            root.appendChild(card);
+        });
+    }
+
+    function handleAnswer(qIdx, selectedIdx) {
+        if (userResponses[qIdx] !== null) return;
+
+        const item = questions[qIdx];
+        const card = document.getElementById(`card-${qIdx}`);
+        const buttons = card.querySelectorAll(".option-btn");
+        const feedback = document.getElementById(`feedback-${qIdx}`);
+
+        userResponses[qIdx] = selectedIdx;
+
+        buttons.forEach((btn) => {
+            btn.disabled = true;
+        });
+
+        if (selectedIdx === item.correct) {
+            buttons[selectedIdx].classList.add("correct-choice");
+            correctCount++;
+            feedback.className = "feedback-box ok";
+            feedback.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+        } else {
+            buttons[selectedIdx].classList.add("wrong-choice");
+            wrongCount++;
+            feedback.className = "feedback-box error";
+            feedback.innerHTML = `
+                <strong>Respuesta incorrecta.</strong> ${item.explanation}<br>
+                <span>Respuesta correcta: <span class="blue-answer">${item.options[item.correct]}</span></span>
+            `;
+        }
+
+        updateStatus();
+
+        if (correctCount + wrongCount === questions.length) {
+            calculateFinalGrade(true);
+        }
+    }
+
+    function updateStatus() {
+        const answered = correctCount + wrongCount;
+        const pct = (answered / questions.length) * 100;
+        document.getElementById("progress-text").textContent = `Respondidas: ${answered} / ${questions.length}`;
+        document.getElementById("score-text").textContent = `Aciertos: ${correctCount} | Fallos: ${wrongCount}`;
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function getEvaluationData() {
+        const total = questions.length;
+        const percentage = ((correctCount / total) * 100).toFixed(1);
+        const grade = ((correctCount / total) * 10).toFixed(1);
+        const numericGrade = parseFloat(grade);
+
+        let message = "";
+        let bgColor = "";
+        let textColor = "";
+
+        if (numericGrade < 5.0) {
+            message = "Suspendido. Has obtenido menos del 50 % de aciertos. Debes repasar el documento con detenimiento antes de volver a realizar el cuestionario.";
+            bgColor = "#ffebee";
+            textColor = "#b71c1c";
+        } else if (numericGrade < 6.0) {
+            message = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+            bgColor = "#fff8e1";
+            textColor = "#e65100";
+        } else if (numericGrade < 7.0) {
+            message = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+            bgColor = "#e3f2fd";
+            textColor = "#0d47a1";
+        } else if (numericGrade < 9.0) {
+            message = "Notable. Demuestras un buen dominio de la materia.";
+            bgColor = "#e8f5e9";
+            textColor = "#1b5e20";
+        } else {
+            message = "Sobresaliente. Dominas por completo el documento estudiado.";
+            bgColor = "#e8f5e9";
+            textColor = "#1b5e20";
+        }
+
+        return { total, percentage, grade, message, bgColor, textColor };
+    }
+
+    function calculateFinalGrade(autoTriggered = false) {
+        const answered = correctCount + wrongCount;
+        if (answered < questions.length && !autoTriggered) {
+            const missing = questions.length - answered;
+            alert(`Aún te faltan ${missing} pregunta(s) por responder antes de calcular la nota final.`);
+            return;
+        }
+
+        const evalData = getEvaluationData();
+        const resultBox = document.getElementById("final-result");
+        resultBox.style.display = "block";
+        resultBox.style.backgroundColor = evalData.bgColor;
+        resultBox.style.color = evalData.textColor;
+        resultBox.style.borderColor = evalData.textColor;
+
+        resultBox.innerHTML = `
+            <div>Resultado Final &middot; Filosofía Antigua (Parte III - Test y V/F)</div>
+            <div class="final-grade">Nota: ${evalData.grade} / 10</div>
+            <div class="final-stats">Aciertos: ${correctCount} de ${evalData.total} (${evalData.percentage} %) &middot; Fallos: ${wrongCount}</div>
+            <p class="final-message">${evalData.message}</p>
+        `;
+
+        if (!autoTriggered) {
+            resultBox.scrollIntoView({ behavior: "smooth" });
+        }
+    }
+
+    function downloadResults() {
+        const answered = correctCount + wrongCount;
+        const evalData = getEvaluationData();
+        let report = "RESULTADOS DEL CUESTIONARIO - FILOSOFÍA ANTIGUA (PARTE III - TEST Y V/F)\n";
+        report += "=================================================================================\n";
+        report += `Preguntas respondidas: ${answered} / ${questions.length}\n`;
+        report += `Aciertos: ${correctCount}\n`;
+        report += `Fallos: ${wrongCount}\n`;
+        report += `Porcentaje de acierto: ${evalData.percentage} %\n`;
+        report += `Calificación sobre 10: ${evalData.grade} / 10\n`;
+        report += `Valoración: ${evalData.message}\n\n`;
+        report += "DETALLE DE PREGUNTAS:\n";
+        report += "---------------------------------------------------------------------------------\n";
+
+        questions.forEach((item, idx) => {
+            const resp = userResponses[idx];
+            const status = resp === null ? "SIN RESPONDER" : (resp === item.correct ? "ACIERTO" : "FALLO");
+            report += `${item.q}\n`;
+            report += `  Estado: ${status}\n`;
+            if (resp !== null) {
+                report += `  Tu respuesta: ${item.options[resp]}\n`;
+            }
+            if (resp !== item.correct) {
+                report += `  Respuesta correcta: ${item.options[item.correct]}\n`;
+                report += `  Explicación: ${item.explanation}\n`;
+            }
+            report += "\n";
+        });
+
+        const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ResultadosCuestionarioFilosofiaAntiguaParte3TestVF.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function resetQuiz() {
+        correctCount = 0;
+        wrongCount = 0;
+        for (let i = 0; i < userResponses.length; i++) {
+            userResponses[i] = null;
+        }
+        document.getElementById("final-result").style.display = "none";
+        updateStatus();
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+</script>
+</body>
+</html>
